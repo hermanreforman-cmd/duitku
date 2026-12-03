@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Duitku by Man</title>
+  <meta name="theme-color" content="#10b981">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #10b981; font-family: system-ui, sans-serif; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+    #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+               justify-content: center; color: #fff; gap: 14px; z-index: 2; transition: opacity .3s; }
+    #loading img { width: 88px; height: 88px; border-radius: 22px; }
+    #offline { display: none; position: fixed; inset: 0; background: #10b981; color: #fff; z-index: 3;
+               align-items: center; justify-content: center; text-align: center; padding: 24px; }
+  </style>
+</head>
+<body>
+  <div id="loading"><img src="icon-192.png" alt=""><div>Duitku by Man</div></div>
+  <div id="offline"><div><h2>Tidak ada koneksi</h2><p>Sambungkan internet lalu buka ulang aplikasi.</p></div></div>
+  <iframe id="app" allow="camera; clipboard-read; clipboard-write" title="Duitku by Man"></iframe>
+
+  <script>
+    // ====== GANTI INI dengan URL Web App Apps Script lo (yang berakhiran /exec) ======
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzFp8cLAxsSgCKtpu7ZizasTecFcXZHxLpLI1vc-OULfbf7RRjjhk2ma6faFfeEQ-0VnA/exec";
+    // ==================================================================================
+
+    const frame = document.getElementById("app");
+    frame.src = WEB_APP_URL;
+    frame.addEventListener("load", () => {
+      const l = document.getElementById("loading");
+      l.style.opacity = 0; setTimeout(() => l.remove(), 300);
+    });
+    function cekOnline() { document.getElementById("offline").style.display = navigator.onLine ? "none" : "flex"; }
+    addEventListener("online", cekOnline); addEventListener("offline", cekOnline); cekOnline();
+
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  </script>
+</body>
+</html>
